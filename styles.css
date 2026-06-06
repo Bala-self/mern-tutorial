@@ -1,0 +1,107 @@
+/* Base & Typography */
+html { scroll-behavior: smooth; }
+body { font-feature-settings: "cv02","cv03","cv04","cv11"; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* Selection */
+::selection { background: rgba(99,102,241,0.3); color: #fff; }
+
+/* Code blocks */
+pre {
+  background: #0b1120;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+}
+code { font-family: 'Fira Code', monospace; }
+
+/* Animations */
+@keyframes flow {
+  0% { left: 0; opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+.animate-flow {
+  animation: flow 1.5s linear infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.6s ease-out forwards;
+}
+
+/* Lifecycle step entrance */
+.lifecycle-step {
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: fadeInLeft 0.5s ease-out forwards;
+}
+.lifecycle-step:nth-child(1) { animation-delay: 0.1s; }
+.lifecycle-step:nth-child(3) { animation-delay: 0.3s; }
+.lifecycle-step:nth-child(5) { animation-delay: 0.5s; }
+.lifecycle-step:nth-child(7) { animation-delay: 0.7s; }
+.lifecycle-step:nth-child(9) { animation-delay: 0.9s; }
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Glossary slide */
+.glossary-open #glossaryPanel {
+  transform: translateX(0) !important;
+}
+
+/* Quiz option hover */
+.quiz-option:hover {
+  border-color: #6366f1;
+  background: rgba(99,102,241,0.08);
+}
+.quiz-option.selected {
+  border-color: #6366f1;
+  background: rgba(99,102,241,0.12);
+}
+.quiz-option.correct {
+  border-color: #22c55e;
+  background: rgba(34,197,94,0.12);
+}
+.quiz-option.wrong {
+  border-color: #ef4444;
+  background: rgba(239,68,68,0.12);
+}
+
+/* Roadmap dots */
+.roadmap-dot {
+  position: relative;
+  z-index: 2;
+}
+.roadmap-line {
+  position: absolute;
+  left: 1.25rem;
+  top: 2.5rem;
+  bottom: -2rem;
+  width: 2px;
+  background: linear-gradient(to bottom, #334155, #475569);
+}
+@media (min-width: 640px) {
+  .roadmap-line {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Mobile menu */
+#mobileMenu.hidden { display: none; }
+#mobileMenu:not(.hidden) { display: block; animation: fadeUp 0.2s ease-out; }
+
+/* Print-friendly */
+@media print {
+  nav, .quiz-btn, #progressBar { display: none !important; }
+  section { page-break-inside: avoid; }
+}
